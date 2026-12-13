@@ -1,0 +1,115 @@
+/* fx3.css - hieu ung port tu deck Toan co dai (fx2.css + engine.css). Nap sau pro.css. */
+/* CUBE: hai slide xoay như hai mặt của khối lập phương.
+   Slide ra xoay quanh MÉP PHẢI của nó, slide vào xoay quanh MÉP TRÁI,
+   hai mép trùng nhau tại giữa => mắt nhìn thấy "khối" quay. */
+.in-cube{transform-origin:0 50%;animation:tCubeIn 1.1s cubic-bezier(.65,0,.25,1) both}
+.out-cube{transform-origin:100% 50%;animation:tCubeOut 1.1s cubic-bezier(.65,0,.25,1) both}
+.rev.in-cube{transform-origin:100% 50%;animation-name:tCubeInR}
+.rev.out-cube{transform-origin:0 50%;animation-name:tCubeOutR}
+@keyframes tCubeIn{from{transform:perspective(1800px) translateX(100%) rotateY(90deg);opacity:.4}to{transform:perspective(1800px) none;opacity:1}}
+@keyframes tCubeOut{from{transform:perspective(1800px) none;opacity:1}to{transform:perspective(1800px) translateX(-100%) rotateY(-90deg);opacity:.4}}
+@keyframes tCubeInR{from{transform:perspective(1800px) translateX(-100%) rotateY(-90deg);opacity:.4}to{transform:perspective(1800px) none;opacity:1}}
+@keyframes tCubeOutR{from{transform:perspective(1800px) none;opacity:1}to{transform:perspective(1800px) translateX(100%) rotateY(90deg);opacity:.4}}
+
+/* SLICE: slide mới "mọc" thành 8 dải dọc (dùng mask lặp theo chiều ngang).
+   Mỗi dải rộng 160px; mask-size tăng từ 0 -> 160px nên các dải nở dần từ mép trái. */
+.in-slice{-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;animation:tSliceIn 1.05s cubic-bezier(.65,0,.3,1) both}
+.out-slice{animation:tSliceOut 1.05s ease both}
+@keyframes tSliceIn{from{-webkit-mask-size:0 100%;mask-size:0 100%}to{-webkit-mask-size:160px 100%;mask-size:160px 100%}}
+@keyframes tSliceOut{from{opacity:1;transform:none}to{opacity:.3;transform:scale(1.06)}}
+
+/* FOLD: slide mới gập từ dưới lên như tờ giấy dựng đứng, slide cũ lùi ra xa. */
+.in-fold{transform-origin:50% 100%;animation:tFoldIn 1s cubic-bezier(.2,.8,.2,1) both}
+.out-fold{animation:tFoldOut 1s ease both}
+@keyframes tFoldIn{from{opacity:0;transform:perspective(1600px) rotateX(-70deg) translateY(30%)}to{opacity:1;transform:perspective(1600px) none}}
+@keyframes tFoldOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.9) translateY(-6%)}}
+.rev.in-fold{transform-origin:50% 0;animation-name:tFoldInR}
+@keyframes tFoldInR{from{opacity:0;transform:perspective(1600px) rotateX(70deg) translateY(-30%)}to{opacity:1;transform:perspective(1600px) none}}
+
+/* LENS: một vòng tròn sáng mở rộng từ GÓC DƯỚI PHẢI, ảnh hơi thu nhỏ khi mở. */
+.in-lens{animation:tLensIn 1.1s cubic-bezier(.6,0,.2,1) both}
+.out-lens{animation:tLensOut 1.1s ease both}
+@keyframes tLensIn{from{opacity:.5;transform:scale(1.15);clip-path:circle(0% at 100% 100%);-webkit-clip-path:circle(0% at 100% 100%)}to{opacity:1;transform:none;clip-path:circle(150% at 100% 100%);-webkit-clip-path:circle(150% at 100% 100%)}}
+@keyframes tLensOut{from{opacity:1;transform:none}to{opacity:.35;transform:scale(.92)}}
+.rev.in-lens{animation-name:tLensInR}
+@keyframes tLensInR{from{opacity:.5;transform:scale(1.15);clip-path:circle(0% at 0 0);-webkit-clip-path:circle(0% at 0 0)}to{opacity:1;transform:none;clip-path:circle(150% at 0 0);-webkit-clip-path:circle(150% at 0 0)}}
+
+.in-iris{animation:tIrisIn 1.1s cubic-bezier(.65,0,.25,1) both}.out-iris{animation:tIrisOut 1.1s ease both}
+.in-curtain{animation:tCurtainIn 1s cubic-bezier(.7,0,.2,1) both}.out-curtain{animation:tCurtainOut 1s ease both}
+.in-drift{animation:tDriftIn 1.1s cubic-bezier(.22,.8,.2,1) both}.out-drift{animation:tDriftOut 1.1s cubic-bezier(.4,0,.6,1) both}
+.in-diag{animation:tDiagIn 1s cubic-bezier(.65,0,.25,1) both}.out-diag{animation:tDiagOut 1s ease both}
+@keyframes tIrisIn{from{opacity:.4;clip-path:circle(0% at 50% 50%);-webkit-clip-path:circle(0% at 50% 50%)}to{opacity:1;clip-path:circle(75% at 50% 50%);-webkit-clip-path:circle(75% at 50% 50%)}}
+@keyframes tIrisOut{from{opacity:1;transform:scale(1)}to{opacity:.3;transform:scale(1.12)}}
+@keyframes tCurtainIn{from{opacity:.5;clip-path:inset(0 50% 0 50%);-webkit-clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}}
+@keyframes tCurtainOut{from{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(.94)}}
+@keyframes tDriftIn{from{opacity:0;transform:scale(1.18) translateX(60px)}to{opacity:1;transform:none}}
+@keyframes tDriftOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.9) translateX(-60px)}}
+@keyframes tDiagIn{from{opacity:.5;clip-path:polygon(0 0,0 0,0 0);-webkit-clip-path:polygon(0 0,0 0,0 0)}to{opacity:1;clip-path:polygon(0 0,260% 0,0 260%);-webkit-clip-path:polygon(0 0,260% 0,0 260%)}}
+@keyframes tDiagOut{from{opacity:1}to{opacity:.4;transform:translate(-4%,-4%) scale(1.05)}}
+.rev.in-drift{animation-name:tDriftInR}.rev.out-drift{animation-name:tDriftOutR}
+@keyframes tDriftInR{from{opacity:0;transform:scale(.9) translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes tDriftOutR{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.18) translateX(60px)}}
+/* ---- v15: more transitions (warp / blinds / book) + art keyframes ---- */
+.in-warp{animation:tWarpIn 1.2s cubic-bezier(.2,.7,.2,1) both}.out-warp{animation:tWarpOut 1.2s cubic-bezier(.6,0,.9,.4) both}
+@keyframes tWarpIn{from{opacity:0;transform:scale(.55);-webkit-filter:blur(16px);filter:blur(16px)}to{opacity:1;transform:none;-webkit-filter:blur(0);filter:blur(0)}}
+@keyframes tWarpOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(2.6);-webkit-filter:blur(14px);filter:blur(14px)}}
+.in-blinds{-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-repeat:repeat-y;mask-repeat:repeat-y;animation:tBlindsIn 1.1s cubic-bezier(.65,0,.3,1) both}.out-blinds{animation:tBlindsOut 1.1s ease both}
+@keyframes tBlindsIn{from{-webkit-mask-size:100% 0;mask-size:100% 0}to{-webkit-mask-size:100% 120px;mask-size:100% 120px}}
+@keyframes tBlindsOut{from{opacity:1}to{opacity:.3;transform:scale(.96)}}
+.out-book{z-index:3;-webkit-transform-origin:0 50%;transform-origin:0 50%;animation:tBookOut 1.3s cubic-bezier(.5,0,.3,1) both}.in-book{animation:tBookIn 1.3s ease both}
+@keyframes tBookOut{0%{transform:perspective(2200px) rotateY(0);opacity:1}70%{opacity:1}100%{transform:perspective(2200px) rotateY(-110deg);opacity:0}}
+@keyframes tBookIn{from{opacity:.5;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes fxFlipX{from{opacity:0;transform:perspective(900px) rotateX(-88deg)}60%{opacity:1;transform:perspective(900px) rotateX(10deg)}to{opacity:1;transform:perspective(900px) none}}
+
+@keyframes fxRubber{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.14,.88)}48%{transform:scale(.92,1.08)}66%{transform:scale(1.05,.97)}82%{transform:scale(.99,1.01)}100%{opacity:1;transform:none}}
+@keyframes fxDrop{0%{opacity:0;transform:translateY(-420px);animation-timing-function:cubic-bezier(.6,0,1,.6)}50%{opacity:1;transform:translateY(0);animation-timing-function:ease-out}66%{transform:translateY(-34px);animation-timing-function:ease-in}80%{transform:translateY(0);animation-timing-function:ease-out}90%{transform:translateY(-9px);animation-timing-function:ease-in}100%{opacity:1;transform:none}}
+@keyframes fxRise3d{from{opacity:0;transform:perspective(800px) translateZ(-260px) translateY(70px) rotateY(-16deg)}to{opacity:1;transform:perspective(800px) none}}
+@keyframes fxTilt{from{opacity:0;transform:perspective(900px) rotateX(62deg) translateY(50px)}to{opacity:1;transform:none}}
+
+/* ===== class dung trong deck Dia ===== */
+/* tren phan tu .fx (tieu de, icon): doi kieu + thoi luong, giu do tre d1..d4 */
+.fxflip{transform-origin:50% 0}
+.slide.on .fx.fxflip{animation-name:fxFlipX;animation-duration:.95s;animation-timing-function:cubic-bezier(.2,.9,.3,1.1)}
+.slide.on .fx.fxdrop{animation-name:fxDrop;animation-duration:1.05s;animation-timing-function:linear}
+/* khi bam hien (data-step.shown): KHONG fill-mode de the nghieng 3D theo chuot con chinh transform duoc */
+.slide.on [data-step].shown.sx-rub{animation:fxRubber 1.1s}
+.slide.on [data-step].shown.sx-drop{animation:fxDrop 1.05s}
+.slide.on [data-step].shown.sx-r3d{animation:fxRise3d 1s cubic-bezier(.2,.8,.2,1)}
+.slide.on [data-step].shown.sx-tilt{animation:fxTilt .9s cubic-bezier(.2,.9,.2,1)}
+/* chu <b> to but da (xuat hien sau khi y duoc bam hien) */
+@keyframes mkOn{to{background-size:100% .32em}}
+.slide.on [data-step].shown b{animation:mkOn .9s cubic-bezier(.3,.7,.2,1) .7s forwards}
+/* tieu de lon: tung chu roi xuong roi nhay sang gon song */
+.split .ch{display:inline-block;white-space:pre}
+.slide.on .split .ch{animation:chIn .8s cubic-bezier(.2,1.5,.4,1) both,chGlow 1.5s ease-in-out forwards}
+@keyframes chIn{from{opacity:0;transform:translateY(-60px) rotate(-14deg) scale(1.5);-webkit-filter:blur(8px);filter:blur(8px)}to{opacity:1;transform:none;-webkit-filter:blur(0);filter:blur(0)}}
+@keyframes chGlow{0%,100%{transform:none;-webkit-filter:none;filter:none}45%{transform:translateY(-10px) scale(1.12);-webkit-filter:brightness(1.55) drop-shadow(0 0 12px rgba(255,214,120,.95));filter:brightness(1.55) drop-shadow(0 0 12px rgba(255,214,120,.95))}}
+.slide h1.split{opacity:1}
+/* lop dong do fx3.js tao */
+#fxc{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:5;pointer-events:none}
+/* tia sáng chéo quét ngang mỗi lần sang slide */
+#fxsweep{position:absolute;left:0;top:-10%;width:30%;height:120%;z-index:6;pointer-events:none;opacity:0;
+background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,248,215,.34),rgba(255,255,255,0));
+-webkit-transform:translateX(-200%) skewX(-18deg);transform:translateX(-200%) skewX(-18deg)}
+#fxsweep.go{animation:fxSweep 1.25s ease-out}
+@keyframes fxSweep{0%{opacity:1;transform:translateX(-200%) skewX(-18deg)}85%{opacity:1}100%{opacity:0;transform:translateX(480%) skewX(-18deg)}}
+/* đèn rọi bám theo con trỏ chuột (hiện khi di chuột, tự tắt sau ~2.6s) */
+#fxspot{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;z-index:6;pointer-events:none;opacity:0;
+background:radial-gradient(circle,rgba(255,236,170,.26),rgba(255,236,170,.08) 45%,rgba(255,236,170,0) 68%);
+-webkit-transition:opacity .6s;transition:opacity .6s;will-change:transform}
+#fxspot.on{opacity:1}
+/* vòng sóng lan ra khi một khối vừa hiện */
+.fxring{position:absolute;z-index:6;pointer-events:none;border-radius:50%;border:3px solid rgba(255,214,120,.95);
+box-shadow:0 0 18px rgba(255,214,120,.8),inset 0 0 14px rgba(255,214,120,.5);animation:fxRing .95s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fxRing{from{opacity:1;transform:scale(.15)}to{opacity:0;transform:scale(1)}}
+
+
+/* the nghieng theo chuot: chuyen dong muot */
+.stats .glass.shown,.flow .box.shown,.team .grp.shown{transition:transform .25s ease-out,opacity .5s}
+.slide.leave.out-book{z-index:3}
+/* Lite: tat het phan moi */
+.lite #fxc,.lite #fxsweep,.lite #fxspot,.lite .fxring{display:none!important}
+.lite .slide.leave{animation:none!important}
+.lite .slide.on[class*=in-],.lite .slide.leave[class*=out-]{animation:none!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+.lite .slide.on .split .ch,.lite .slide.on [data-step].shown{animation:none!important}
+.lite b{background-size:100% .32em!important;animation:none!important}
