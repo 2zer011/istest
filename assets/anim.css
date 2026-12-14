@@ -1,0 +1,233 @@
+/* anim.css - Bai 17 v4: animation noi dung + canh nen moi. Nap SAU b17.css.
+   Quy tac: lap vo han (idle) tat khi bam L (che do nhe) hoac he thong bao giam chuyen dong. */
+
+/* ---------- phan tu trong canh SVG moi (scenes.js v4) ---------- */
+.a-turb{transform-box:fill-box;transform-origin:50% 50%;animation:spin 10s linear infinite}
+.a-shoot{opacity:0;animation:a-shoot 8s ease-in infinite}
+@keyframes a-shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}13%{opacity:0;transform:translate(280px,118px)}100%{opacity:0;transform:translate(280px,118px)}}
+.a-beam{animation:a-beam 8s ease-in-out infinite alternate}
+@keyframes a-beam{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+
+/* ---------- lop anh sang moi truong: 3 vet sang troi cham + thi sai theo chuot ---------- */
+.amb{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.8}
+.amb i{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,var(--acc),rgba(0,0,0,0));filter:blur(28px);opacity:.15;animation:ambA 28s ease-in-out infinite alternate}
+.amb i:nth-child(1){left:-9%;top:-24%}
+.amb i:nth-child(2){right:-11%;top:28%;animation-duration:36s;animation-delay:-11s}
+.amb i:nth-child(3){left:32%;bottom:-46%;animation-duration:43s;animation-delay:-19s}
+@keyframes ambA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(100px,56px,0) scale(1.28)}}
+.bg{transform:translate3d(calc(var(--mx,0)*-15px),calc(var(--my,0)*-9px),0) scale(1.035);transition:transform .45s ease-out}
+
+/* ---------- tieu de: tung tu hien ra (JS boc moi tu trong <span class="w">) ---------- */
+.slide.on h1 .w,.slide.on h2 .w{display:inline-block;animation:wIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--i,0)*.07s)}
+@keyframes wIn{from{opacity:0;transform:translateY(.55em) rotateX(-50deg);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+.slide.on h2::after{transform-origin:left}
+.kick::before{animation:kdot 2.4s ease-in-out infinite}
+@keyframes kdot{0%,100%{transform:scale(1);box-shadow:0 0 6px var(--tq)}50%{transform:scale(1.35);box-shadow:0 0 16px var(--tq)}}
+
+/* ---------- bia + so La Ma ---------- */
+.slide.on.cover h1.fx{animation:rise .75s cubic-bezier(.2,.8,.2,1) .12s both,glowT 6s 1.2s ease-in-out infinite}
+@keyframes glowT{0%,100%{text-shadow:0 0 0 rgba(244,223,160,0)}50%{text-shadow:0 0 30px rgba(244,223,160,.38)}}
+.slide.on .chips .chip{animation:chipIn .6s cubic-bezier(.2,.9,.3,1.4) both,bob 5.5s ease-in-out infinite}
+.slide.on .chips .chip:nth-child(1){animation-delay:.45s,1.2s}.slide.on .chips .chip:nth-child(2){animation-delay:.53s,1.9s}
+.slide.on .chips .chip:nth-child(3){animation-delay:.61s,2.6s}.slide.on .chips .chip:nth-child(4){animation-delay:.69s,3.3s}
+.slide.on .chips .chip:nth-child(5){animation-delay:.77s,4s}.slide.on .chips .chip:nth-child(6){animation-delay:.85s,4.7s}
+@keyframes chipIn{from{opacity:0;transform:translateY(18px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.slide.on.sect .bn{animation:bnIn 1.3s cubic-bezier(.2,.8,.2,1) both,bnGlow 4.5s 1.4s ease-in-out infinite}
+@keyframes bnIn{from{opacity:0;transform:translateY(46px) scale(.82);letter-spacing:.35em}to{opacity:.95;transform:none;letter-spacing:0}}
+@keyframes bnGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(54,214,208,0))}50%{filter:drop-shadow(0 0 24px rgba(54,214,208,.7))}}
+
+/* ---------- khoi hien theo tung cu bam (data-step): moi loai mot huong ---------- */
+.card[data-step]:not(.shown){transform:translateX(-46px) scale(.97)}
+.q[data-step]:not(.shown){transform:translateX(-46px)}
+.ans[data-step]:not(.shown){transform:translateX(46px)}
+.node[data-step]:not(.shown){transform:scale(.5) translateY(26px)}
+.chip[data-step]:not(.shown){transform:scale(.6)}
+[data-step].shown:not(tr){animation:stepFlash 1.1s ease-out}
+@keyframes stepFlash{0%{filter:brightness(1.7) drop-shadow(0 0 16px var(--c,#36d6d0))}100%{filter:brightness(1) drop-shadow(0 0 0 transparent)}}
+tr[data-step].shown td{animation:cellIn .6s cubic-bezier(.2,.8,.2,1) both}
+tr[data-step].shown td:nth-child(2){animation-delay:.08s}tr[data-step].shown td:nth-child(3){animation-delay:.16s}tr[data-step].shown td:nth-child(4){animation-delay:.24s}
+@keyframes cellIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.q.shown,.ans.shown{animation:stepFlash 1.1s ease-out,qBreath 5.5s 1.2s ease-in-out infinite}
+@keyframes qBreath{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.25)}50%{box-shadow:0 8px 26px rgba(0,0,0,.25),0 0 22px rgba(54,214,208,.32)}}
+.ans.shown{animation:stepFlash 1.1s ease-out,qBreathG 5.5s 1.2s ease-in-out infinite}
+@keyframes qBreathG{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.25)}50%{box-shadow:0 8px 26px rgba(0,0,0,.25),0 0 22px rgba(95,220,142,.34)}}
+
+/* ---------- anh: hien dang mo man + Ken Burns cham ---------- */
+.slide.on .pair figure.fx{animation:figIn 1s cubic-bezier(.2,.8,.2,1) .26s both}
+.slide.on .pair figure.fx:nth-child(2){animation-delay:.46s}
+@keyframes figIn{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(24px) scale(.94)}to{opacity:1;clip-path:inset(0);transform:none}}
+.slide.on .pair img,.slide.on img.kb{animation:kb 22s ease-in-out 1s infinite alternate}
+.slide.on .pair figure:nth-child(2) img{animation-duration:26s;animation-direction:alternate-reverse}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2.2%,-1.6%)}}
+
+/* ---------- trac nghiem: dap an vao lan luot, dung = no sang, sai = rung ---------- */
+.slide.on .opt{animation:optIn .55s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .opt:nth-child(1){animation-delay:.3s}.slide.on .opt:nth-child(2){animation-delay:.4s}.slide.on .opt:nth-child(3){animation-delay:.5s}.slide.on .opt:nth-child(4){animation-delay:.6s}
+.slide.on .stmt{animation:optIn .55s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .stmt:nth-child(1){animation-delay:.3s}.slide.on .stmt:nth-child(2){animation-delay:.4s}.slide.on .stmt:nth-child(3){animation-delay:.5s}.slide.on .stmt:nth-child(4){animation-delay:.6s}
+@keyframes optIn{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.slide.on .opt.ok,.slide.on .stmt.ok{animation:okPop .7s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes okPop{0%{transform:scale(.96);box-shadow:0 0 0 0 rgba(95,220,142,.8)}45%{transform:scale(1.025)}100%{transform:none;box-shadow:0 0 0 20px rgba(95,220,142,0)}}
+.slide.on .opt.bad,.slide.on .stmt.bad{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.qd.cur{animation:qdP 1.6s ease-in-out infinite}
+@keyframes qdP{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+.spk{position:absolute;z-index:9;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;animation:spk .85s ease-out both}
+@keyframes spk{from{opacity:1;transform:translate(0,0) scale(1.1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+
+/* ---------- tuong tac khac ---------- */
+.flip.open{animation:flipIn .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes flipIn{from{transform:perspective(900px) rotateY(-88deg)}to{transform:perspective(900px) rotateY(0)}}
+.sph.on{animation:sphG 2.6s ease-in-out infinite}
+@keyframes sphG{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3) drop-shadow(0 0 8px var(--c,#8fd0ff))}}
+.cf{position:absolute;z-index:9;width:10px;height:16px;border-radius:2px;pointer-events:none;top:-20px;animation:cf var(--t,3.6s) ease-in var(--dl,0s) both}
+@keyframes cf{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:.9;transform:translate(var(--dx),760px) rotate(var(--rot))}}
+
+/* ---------- che do nhe + giam chuyen dong: tat vong lap trang tri ---------- */
+.lite .amb,.lite .a-beam,.lite .a-turb,.lite .a-shoot{display:none}
+.lite .bg{transform:none!important;transition:none}
+.lite .slide .w,.lite .slide .chip,.lite .slide .bn,.lite .slide img,.lite .kick::before,.lite .q,.lite .ans,.lite .sph,.lite .qd,.lite h1{animation:none!important}
+.lite .spk,.lite .cf{display:none}
+
+/* ---------- v4.1: CHUYEN DONG NEN RO RANG (truoc do troi 80-110 giay/vong nen mat thuong khong thay) ---------- */
+.cam{animation:camPush 38s ease-in-out 1.5s infinite alternate}
+@keyframes camPush{from{transform:scale(1)}to{transform:scale(1.17)}}
+.l1{animation:dl1 3.4s cubic-bezier(.16,.75,.2,1) both,px1 30s ease-in-out 3.4s infinite}
+.l2{animation:dl2 3.4s cubic-bezier(.16,.75,.2,1) both,px2 24s ease-in-out 3.4s infinite}
+.l3{animation:dl3 3.4s cubic-bezier(.16,.75,.2,1) both,px3 19s ease-in-out 3.4s infinite}
+.l4{animation:dl4 3.4s cubic-bezier(.16,.75,.2,1) both,px4 15s ease-in-out 3.4s infinite}
+@keyframes px1{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(1.6%,-.5%,0)}}
+@keyframes px2{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-3%,-.9%,0)}}
+@keyframes px3{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(5%,-1.4%,0)}}
+@keyframes px4{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-7.5%,-2%,0)}}
+.a-cl{animation:a-cl 28s ease-in-out infinite alternate}
+@keyframes a-cl{to{transform:translateX(340px)}}
+.a-mist{animation:a-mist 15s ease-in-out infinite alternate}
+@keyframes a-mist{from{transform:translateX(-170px)}to{transform:translateX(170px)}}
+.a-aur{animation:a-aur 8s ease-in-out infinite alternate}
+@keyframes a-aur{from{opacity:.35;transform:translateX(-110px) skewX(-4deg)}to{opacity:1;transform:translateX(110px) skewX(4deg)}}
+.tw{animation-duration:2.2s}
+.bird{animation-duration:14s}.a-bird{animation-duration:16s!important}
+
+/* ---------- lop chi tiet them: tia nang quet, bokeh troi len, may suong troi ngang ---------- */
+.amb .shaft2{position:absolute;top:-30%;width:240px;height:170%;opacity:.13;transform-origin:50% 0;background:linear-gradient(180deg,var(--acc),rgba(255,255,255,0) 78%);filter:blur(14px);animation:shSw 11s ease-in-out infinite alternate}
+.amb .shaft2:nth-of-type(1){left:14%;transform:rotate(14deg)}
+.amb .shaft2:nth-of-type(2){left:46%;width:320px;animation-duration:15s;animation-delay:-5s}
+.amb .shaft2:nth-of-type(3){left:76%;width:200px;animation-duration:13s;animation-delay:-8s}
+@keyframes shSw{from{transform:rotate(-10deg) translateX(-30px);opacity:.06}to{transform:rotate(12deg) translateX(40px);opacity:.2}}
+.amb .bk{position:absolute;bottom:-90px;border-radius:50%;filter:blur(2px);background:radial-gradient(circle,rgba(255,244,214,.75),rgba(255,226,170,.25) 55%,rgba(0,0,0,0) 72%);opacity:0;animation:bkUp var(--t,20s) linear var(--dl,0s) infinite}
+@keyframes bkUp{0%{opacity:0;transform:translate3d(0,0,0) scale(.7)}12%{opacity:.5}85%{opacity:.3}100%{opacity:0;transform:translate3d(var(--sx,40px),-860px,0) scale(1.15)}}
+.amb .bank{position:absolute;left:-40%;width:90%;height:260px;border-radius:50%;opacity:.12;filter:blur(40px);background:radial-gradient(closest-side,#fff,rgba(255,255,255,0));animation:bankM 34s linear infinite}
+.amb .bank.b2{top:55%;animation-duration:46s;animation-delay:-20s;opacity:.09}
+.amb .bank.b1{top:8%}
+@keyframes bankM{from{transform:translateX(0)}to{transform:translateX(170%)}}
+.lite .amb .shaft2,.lite .amb .bk,.lite .amb .bank{display:none}
+.toast{position:absolute;left:50%;bottom:34px;margin-left:-190px;width:380px;padding:10px 18px;text-align:center;font-size:19px;border-radius:99px;background:rgba(6,16,24,.88);border:1.5px solid var(--tq);color:#eaf3f1;z-index:20;pointer-events:none;animation:toast 3.2s ease both}
+@keyframes toast{0%{opacity:0;transform:translateY(14px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+
+/* ---------- v4.2: tien canh (co/lau lay dong), su kien ngau nhien: dan chim, sao bang, con gio cuon la ---------- */
+.fgs{position:absolute;left:0;bottom:0;width:100%;height:19%;pointer-events:none;display:block}
+.fgs .bl{transform-box:fill-box;transform-origin:50% 100%;animation:blade 4.2s ease-in-out infinite alternate}
+@keyframes blade{from{transform:rotate(-3.5deg) skewX(-2deg)}to{transform:rotate(4.5deg) skewX(3deg)}}
+.fgs .lf{transform-box:fill-box;transform-origin:50% 100%;filter:blur(5px);animation:lfS 7s ease-in-out infinite alternate}
+@keyframes lfS{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.evl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.ev-fl{position:absolute;left:-220px;width:170px;height:60px;animation:evFl var(--t,15s) linear forwards}
+.ev-fl .a-bf{transform-box:fill-box;transform-origin:50% 100%;animation:a-bf .55s ease-in-out infinite alternate}
+@keyframes evFl{from{transform:translate(0,0)}50%{transform:translate(900px,-24px)}to{transform:translate(1700px,10px)}}
+.ev-ss{position:absolute;height:2px;width:170px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:rotate(22deg);opacity:0;animation:evSs 1.3s ease-in forwards}
+.ev-ss::after{content:"";position:absolute;right:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(190,230,255,.9)}
+@keyframes evSs{0%{opacity:0;transform:rotate(22deg) translateX(0)}12%{opacity:1}100%{opacity:0;transform:rotate(22deg) translateX(520px)}}
+.ev-lf{position:absolute;left:-30px;top:var(--y,50%);width:var(--s,14px);height:calc(var(--s,14px)*1.5);border-radius:70% 0 70% 0;background:var(--c,#7fd18a);opacity:.85;animation:evLf var(--t,6s) linear var(--dl,0s) forwards}
+@keyframes evLf{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(340px,-46px) rotate(220deg)}50%{transform:translate(680px,38px) rotate(460deg)}75%{transform:translate(1020px,-34px) rotate(700deg)}100%{transform:translate(1400px,20px) rotate(940deg);opacity:0}}
+.lite .fgs,.lite .evl{display:none}
+
+/* ---------- v4.3: chi tiet rieng tung canh (.dtl): sam set, mua roi mat nuoc, hoi nong, nuoc long lanh, gio, flare, sao lap lanh ---------- */
+.dtl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.dtl .lit{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 70% 90% at var(--lx,50%) 0%,rgba(255,255,255,.95),rgba(150,190,255,.55) 42%,rgba(0,0,0,0) 78%);animation:lit .95s ease-out forwards}
+.dtl .lit svg{position:absolute;left:0;top:0;width:100%;height:100%}
+@keyframes lit{0%{opacity:0}5%{opacity:1}12%{opacity:.18}20%{opacity:.85}34%{opacity:.1}100%{opacity:0}}
+.dtl .rpl{position:absolute;width:90px;height:20px;margin:-10px 0 0 -45px;border-radius:50%;border:1.5px solid rgba(220,240,255,.7);opacity:0;animation:rpl 1.3s ease-out forwards}
+@keyframes rpl{0%{opacity:.9;transform:scale(.1)}100%{opacity:0;transform:scale(1.2)}}
+.dtl .heat{position:absolute;left:-10%;width:120%;height:110px;opacity:.5;filter:blur(7px);background:repeating-linear-gradient(180deg,rgba(255,200,140,.16) 0 7px,rgba(255,200,140,0) 7px 16px);animation:heat 3.4s ease-in-out infinite alternate}
+.dtl .heat.h2{animation-duration:4.6s;animation-delay:-1.8s;opacity:.35}
+@keyframes heat{from{transform:translateX(-26px) scaleY(1)}to{transform:translateX(26px) scaleY(1.35)}}
+.dtl .glint{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));opacity:0;animation:glint var(--t,3s) ease-in-out var(--dl,0s) infinite}
+@keyframes glint{0%,100%{opacity:0;transform:scaleX(.3)}50%{opacity:.8;transform:scaleX(1)}}
+.dtl .wind{position:absolute;left:-300px;height:1.5px;width:260px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0));opacity:0;animation:wind var(--t,3s) linear var(--dl,0s) infinite}
+@keyframes wind{0%{opacity:0;transform:translateX(0)}15%{opacity:.7}85%{opacity:.5}100%{opacity:0;transform:translateX(1900px)}}
+.dtl .lensf{position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:screen;transform:translate3d(calc(var(--mx,0)*34px),calc(var(--my,0)*20px),0);transition:transform .5s ease-out}
+.dtl .lensf i{position:absolute;border-radius:50%;opacity:.17;background:radial-gradient(circle,rgba(255,240,200,.85),rgba(255,200,120,.2) 60%,rgba(0,0,0,0) 72%);animation:lens 9s ease-in-out infinite alternate}
+.dtl .lensf i:nth-child(odd){background:radial-gradient(circle,rgba(160,220,255,.5),rgba(160,220,255,.12) 60%,rgba(0,0,0,0) 72%)}
+@keyframes lens{from{transform:scale(.85);opacity:.1}to{transform:scale(1.15);opacity:.24}}
+.dtl .sp4{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;opacity:0;background:radial-gradient(circle,#fff 0 12%,rgba(255,255,255,0) 40%),linear-gradient(90deg,rgba(255,255,255,0),#fff,rgba(255,255,255,0)) center/100% 2px no-repeat,linear-gradient(180deg,rgba(255,255,255,0),#fff,rgba(255,255,255,0)) center/2px 100% no-repeat;animation:sp4 1.8s ease-in-out forwards}
+@keyframes sp4{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(.3) rotate(90deg)}}
+.lite .dtl{display:none}
+
+/* ================= v4.6 ================= */
+/* bo cot cau vong ben trai */
+.slide::before,.slide.on::before{content:none!important;display:none!important;animation:none!important}
+
+/* giam lag, giu nguyen hinh anh: bo blur loc nang (cac vet sang da co gradient mem san), do grain 5 nhip/giay, dung hoat anh o slide dang an */
+.amb i,.amb .bank,.amb .bk{filter:none!important}
+.amb .shaft2{will-change:transform;filter:none!important;background:radial-gradient(ellipse 50% 62% at 50% 0%,var(--acc),rgba(255,255,255,0))!important;opacity:.17}
+.gr{animation-duration:1.2s!important;animation-timing-function:steps(1,end)!important}
+.slide:not(.on):not(.leave),.slide:not(.on):not(.leave) *,.slide:not(.on):not(.leave) *::before,.slide:not(.on):not(.leave) *::after{animation-play-state:paused!important}
+
+/* hieu ung hien tung khoi (data-step): nay long, xoay nhe, noi dung ben trong hien le tung dong, vong sang loe */
+[data-step]{transition:opacity .45s ease,transform .85s cubic-bezier(.18,1.25,.3,1)}
+[data-step]:not(.shown):not(tr){transform:translateY(36px) scale(.92)}
+.card[data-step]:not(.shown){transform:translateX(-72px) rotate(-2deg) scale(.92)}
+.q[data-step]:not(.shown){transform:translateX(-72px) scale(.96)}
+.ans[data-step]:not(.shown){transform:translateX(72px) rotate(1.5deg) scale(.96)}
+.node[data-step]:not(.shown){transform:translateY(44px) scale(.4) rotate(-9deg)}
+.chip[data-step]:not(.shown){transform:scale(.4) rotate(8deg)}
+@keyframes stepFlash{0%{box-shadow:0 0 0 0 transparent,0 0 0 0 transparent}28%{box-shadow:0 0 0 3px var(--c,#36d6d0),0 0 40px 6px var(--c,#36d6d0)}100%{box-shadow:0 0 0 0 transparent,0 0 0 0 transparent}}
+@keyframes stIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card[data-step].shown>*{animation:stIn .55s cubic-bezier(.2,.9,.3,1) both}
+.card[data-step].shown>*:nth-child(1){animation-delay:.14s}.card[data-step].shown>*:nth-child(2){animation-delay:.26s}.card[data-step].shown>*:nth-child(3){animation-delay:.38s}
+.node[data-step].shown{transition-duration:.45s,1s}
+/* hien khi vao slide (.fx): nay nhe qua dich roi vao vi tri */
+@keyframes rise{0%{opacity:0;transform:translateY(34px) scale(.96)}62%{opacity:1;transform:translateY(-5px) scale(1.01)}100%{opacity:1;transform:none}}
+
+/* ================= v4.7: hinh anh + hieu ung hien ================= */
+/* khung anh: .pair figure va .hero (anh don) dung chung */
+.hero{position:relative;height:300px;margin:0;overflow:hidden;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 9px;font-size:19px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.82))}
+.pair figure,.hero{isolation:isolate}
+/* phu mau dien anh + vignette nhe (khong dung filter) */
+.pair figure::before,.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 85% 80% at 50% 42%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38)),linear-gradient(180deg,rgba(255,196,130,.07),rgba(20,40,90,.14))}
+.pair figcaption,.hero figcaption{z-index:2}
+/* vet sang quet qua anh mot lan */
+.pair figure::after,.hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(108deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.34) 50%,rgba(255,255,255,0) 62%) no-repeat;background-size:280% 100%;background-position:140% 0}
+.slide.on .pair figure::after,.slide.on .hero::after{animation:imSheen 1.4s ease-out 1.05s both}
+.slide.on .pair figure:nth-child(2)::after{animation-delay:1.3s}
+@keyframes imSheen{0%{opacity:1;background-position:140% 0}90%{opacity:1}100%{opacity:0;background-position:-40% 0}}
+/* hien: lat mo theo duong cheo + xoay nhe + vao vi tri */
+@keyframes figIn{0%{opacity:0;clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%);transform:translateY(34px) rotate(-2.2deg) scale(.93)}
+  55%{opacity:1}100%{opacity:1;clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%);transform:none}}
+.slide.on .pair figure.fx,.slide.on .hero.fx{animation:figIn 1.15s cubic-bezier(.2,.8,.2,1) .26s both,figRim 1.6s ease-out .3s both}
+.slide.on .pair figure.fx:nth-child(2){animation-delay:.52s,.56s}
+@keyframes figRim{0%,30%{box-shadow:0 0 0 0 rgba(244,223,160,0),0 12px 30px rgba(0,0,0,.4)}60%{box-shadow:0 0 0 3px rgba(244,223,160,.6),0 0 46px 6px rgba(244,223,160,.35)}100%{box-shadow:0 0 0 0 rgba(244,223,160,0),0 12px 30px rgba(0,0,0,.4)}}
+/* anh lam net dan tu zoom to ve vua khung, sau do troi cham (Ken Burns) */
+@keyframes imSettle{from{transform:scale(1.4)}to{transform:scale(1)}}
+.slide.on .pair img,.slide.on .hero img,.slide.on img.kb{animation:imSettle 1.8s cubic-bezier(.2,.8,.2,1) .26s both,kb 24s ease-in-out 2.1s infinite alternate}
+.slide.on .pair figure:nth-child(2) img{animation:imSettle 1.8s cubic-bezier(.2,.8,.2,1) .52s both,kb 28s ease-in-out 2.4s infinite alternate-reverse}
+/* chu thich truot len */
+@keyframes capIn{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+.slide.on .pair figcaption,.slide.on .hero figcaption{animation:capIn .7s cubic-bezier(.2,.9,.3,1) 1.05s both}
+.slide.on .pair figure:nth-child(2) figcaption{animation-delay:1.3s}
+/* video: lat mo + vien sang */
+.slide.on .vid.fx{animation:vidIn 1s cubic-bezier(.2,.8,.2,1) .2s both,figRim 1.6s ease-out .3s both}
+@keyframes vidIn{from{opacity:0;clip-path:inset(0 100% 0 0 round 14px);transform:scale(.94)}to{opacity:1;clip-path:inset(0 0 0 0 round 14px);transform:none}}
+/* the/cau hoi/dap an: vet sang quet khi hien */
+.card[data-step]:not(.flip),.q[data-step],.ans[data-step]{position:relative}
+.card[data-step]:not(.flip).shown::after,.q[data-step].shown::after,.ans[data-step].shown::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.26) 50%,rgba(255,255,255,0) 62%) no-repeat;background-size:280% 100%;animation:cdSheen 1.1s ease-out .2s both}
+@keyframes cdSheen{0%{opacity:1;background-position:140% 0}88%{opacity:1}100%{opacity:0;background-position:-40% 0}}
+/* nut chuoi: duong noi chay + icon nay */
+.node[data-step].shown .ib{animation:pop .75s cubic-bezier(.2,.9,.3,1.6) .15s both}
+/* nhan muc (kick) hien dang vien bo cung */
+@keyframes kickIn{from{opacity:0;clip-path:inset(0 100% 0 0 round 99px);transform:translateX(-14px)}to{opacity:1;clip-path:inset(0 0 0 0 round 99px);transform:none}}
+.slide.on .kick.fx{animation:kickIn .7s cubic-bezier(.2,.8,.2,1) both}
